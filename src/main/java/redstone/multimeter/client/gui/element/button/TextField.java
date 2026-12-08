@@ -6,7 +6,6 @@ import java.util.function.Supplier;
 import org.lwjgl.sdl.SDLKeycode;
 
 import net.minecraft.client.KeyboardHandler;
-import net.minecraft.util.Mth;
 
 import redstone.multimeter.client.InputHandler;
 import redstone.multimeter.client.MultimeterClient;
@@ -635,7 +634,7 @@ public class TextField extends AbstractButton {
 	}
 
 	private void setScroll(int value) {
-		this.scroll = Mth.clamp(value, 0, this.maxScroll);
+		this.scroll = Math.clamp(value, 0, this.maxScroll);
 	}
 
 	private boolean setCursorFromMouse(double mouseX) {
@@ -679,7 +678,7 @@ public class TextField extends AbstractButton {
 	}
 
 	private void setCursor(int index) {
-		this.cursor = Mth.clamp(index, 0, this.value.length());
+		this.cursor = Math.clamp(index, 0, this.value.length());
 		this.cursorTicks = this.isFocused() ? 0 : -1;
 
 		this.onCursorMoved();

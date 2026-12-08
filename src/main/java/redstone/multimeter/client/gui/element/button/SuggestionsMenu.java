@@ -5,8 +5,6 @@ import java.util.List;
 
 import org.lwjgl.sdl.SDLKeycode;
 
-import net.minecraft.util.Mth;
-
 import redstone.multimeter.client.MultimeterClient;
 import redstone.multimeter.client.gui.FontRenderer;
 import redstone.multimeter.client.gui.GuiRenderer;
@@ -330,7 +328,7 @@ public class SuggestionsMenu extends AbstractElement {
 
 	public void updateSize() {
 		if (this.hasEnoughSuggestions()) {
-			this.size = Mth.clamp(this.suggestions.size(), this.minSize, this.maxSize);
+			this.size = Math.clamp(this.suggestions.size(), this.minSize, this.maxSize);
 
 			int width = 2 * BORDER_SPACING;
 			int height = this.size * (this.font.height() + ENTRY_SPACING);
@@ -380,7 +378,7 @@ public class SuggestionsMenu extends AbstractElement {
 	}
 
 	public void setSelection(int index) {
-		this.selected = Mth.clamp(index, 0, this.suggestions.size() - 1);
+		this.selected = Math.clamp(index, 0, this.suggestions.size() - 1);
 
 		this.updateScroll();
 		this.input.updateSuggestion();
@@ -407,7 +405,7 @@ public class SuggestionsMenu extends AbstractElement {
 
 	private void setScroll(int value) {
 		int oldScroll = this.scroll;
-		this.scroll = Mth.clamp(value, 0, this.suggestions.size() - this.size);
+		this.scroll = Math.clamp(value, 0, this.suggestions.size() - this.size);
 
 		if (this.scroll != oldScroll) {
 			this.updateSize();

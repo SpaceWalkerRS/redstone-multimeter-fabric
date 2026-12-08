@@ -38,12 +38,12 @@ public class ScreenWrapper extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		GuiRenderer renderer = new GuiRenderer(graphics);
 
-		screen.render(renderer, mouseX, mouseY);
-		screen.renderSecondPass(renderer, mouseX, mouseY);
-		screen.renderTooltip(renderer, mouseX, mouseY);
+		screen.render(renderer, graphics.mouseX(), graphics.mouseY());
+		screen.renderSecondPass(renderer, graphics.mouseX(), graphics.mouseY());
+		screen.renderTooltip(renderer, graphics.mouseX(), graphics.mouseY());
 	}
 
 	@Override
@@ -104,7 +104,7 @@ public class ScreenWrapper extends Screen {
 
 	@Override
 	public final boolean keyPressed(net.minecraft.client.input.KeyEvent event) {
-		if (screen.keyPress(KeyEvent.press(event.keycode(), event.key(), event.modifiers()))) {
+		if (screen.keyPress(KeyEvent.press(event.keycode(), event.key(), event.modifiers(), event.repeat()))) {
 			mouseMoved(lastMouseX, lastMouseY);
 			return true;
 		}
@@ -118,7 +118,7 @@ public class ScreenWrapper extends Screen {
 
 	@Override
 	public final boolean keyReleased(net.minecraft.client.input.KeyEvent event) {
-		boolean consumed = screen.keyRelease(KeyEvent.release(event.keycode(), event.key(), event.modifiers()));
+		boolean consumed = screen.keyRelease(KeyEvent.release(event.keycode(), event.key(), event.modifiers(), event.repeat()));
 
 		if (consumed) {
 			mouseMoved(lastMouseX, lastMouseY);

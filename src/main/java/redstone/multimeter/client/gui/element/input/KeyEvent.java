@@ -5,11 +5,13 @@ public class KeyEvent {
 	private final int keyCode;
 	private final int scanCode;
 	private final int modifiers;
+	private final boolean repeat;
 
-	KeyEvent(int keyCode, int scanCode, int modifiers) {
+	KeyEvent(int keyCode, int scanCode, int modifiers, boolean repeat) {
 		this.keyCode = keyCode;
 		this.scanCode = scanCode;
 		this.modifiers = modifiers;
+		this.repeat = repeat;
 	}
 
 	public int keyCode() {
@@ -24,25 +26,29 @@ public class KeyEvent {
 		return this.modifiers;
 	}
 
-	public static KeyEvent.Press press(int keyCode, int scanCode, int modifiers) {
-		return new Press(keyCode, scanCode, modifiers);
+	public boolean repeat() {
+		return this.repeat;
 	}
 
-	public static KeyEvent.Release release(int keyCode, int scanCode, int modifiers) {
-		return new Release(keyCode, scanCode, modifiers);
+	public static KeyEvent.Press press(int keyCode, int scanCode, int modifiers, boolean repeat) {
+		return new Press(keyCode, scanCode, modifiers, repeat);
+	}
+
+	public static KeyEvent.Release release(int keyCode, int scanCode, int modifiers, boolean repeat) {
+		return new Release(keyCode, scanCode, modifiers, repeat);
 	}
 
 	public static class Press extends KeyEvent {
 
-		Press(int keyCode, int scanCode, int modifiers) {
-			super(keyCode, scanCode, modifiers);
+		Press(int keyCode, int scanCode, int modifiers, boolean repeat) {
+			super(keyCode, scanCode, modifiers, repeat);
 		}
 	}
 
 	public static class Release extends KeyEvent {
 
-		Release(int keyCode, int scanCode, int modifiers) {
-			super(keyCode, scanCode, modifiers);
+		Release(int keyCode, int scanCode, int modifiers, boolean repeat) {
+			super(keyCode, scanCode, modifiers, repeat);
 		}
 	}
 }

@@ -169,7 +169,7 @@ public class Keybinds {
 	}
 
 	public static boolean matches(KeyMapping keybind, KeyEvent event) {
-		return keybind.matches(new net.minecraft.client.input.KeyEvent(event.scanCode(), event.keyCode(), event.modifiers()));
+		return keybind.matches(new net.minecraft.client.input.KeyEvent(event.scanCode(), event.keyCode(), event.modifiers(), event.repeat()));
 	}
 
 	static {

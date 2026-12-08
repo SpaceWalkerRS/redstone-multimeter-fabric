@@ -3,8 +3,6 @@ package redstone.multimeter.client.gui.element.button;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import net.minecraft.util.Mth;
-
 import redstone.multimeter.client.gui.GuiRenderer;
 import redstone.multimeter.client.gui.element.input.CharacterEvent;
 import redstone.multimeter.client.gui.element.input.KeyEvent;
@@ -142,7 +140,7 @@ public class Slider extends AbstractButton {
 	}
 
 	private void setValue(double newValue, boolean updateListener) {
-		this.value = Mth.clamp(newValue, 0.0D, 1.0D);
+		this.value = Math.clamp(newValue, 0.0D, 1.0D);
 		this.value = Math.round(this.steps * this.value) / this.steps;
 
 		if (updateListener) {

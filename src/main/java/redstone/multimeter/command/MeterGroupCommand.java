@@ -11,15 +11,17 @@ import java.util.function.BiFunction;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -33,10 +35,13 @@ import redstone.multimeter.server.meter.ServerMeterGroup;
 
 public class MeterGroupCommand {
 
+	private static final SuggestionProvider<CommandSourceStack> METER_GROUP_SUGGESTIONS = SuggestionProviders.serverOnly((_, context, builder) -> SuggestionContext.suggest(listMeterGroups((CommandSourceStack) context.getSource()), builder));
+	private static final SuggestionProvider<CommandSourceStack> METER_GROUP_MEMBER_SUGGESTIONS = SuggestionProviders.serverOnly((_, context, builder) -> SuggestionContext.suggest(listMembers((CommandSourceStack) context.getSource()).keySet(), builder));
+
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
 		LiteralArgumentBuilder<CommandSourceStack> builder = Commands.
 			literal("metergroup").
-			requires(source -> isMultimeterClient(source)).
+//			requires(source -> isMultimeterClient(source)).
 			then(Commands.
 				literal("list").
 				executes(context -> list(context.getSource()))).
@@ -44,22 +49,22 @@ public class MeterGroupCommand {
 				literal("subscribe").
 				executes(context -> subscribe(context.getSource(), null)).
 				then(Commands.
-					argument("name", StringArgumentType.greedyString()).
-					suggests((context, suggestionsBuilder) -> SharedSuggestionProvider.suggest(listMeterGroups(context.getSource()), suggestionsBuilder)).
-					executes(context -> subscribe(context.getSource(), StringArgumentType.getString(context, "name"))))).
+					argument("name", StringArgument.greedyString()).
+					suggests(METER_GROUP_SUGGESTIONS).
+					executes(context -> subscribe(context.getSource(), StringArgument.getString(context, "name"))))).
 			then(Commands.
 				literal("unsubscribe").
 				executes(context -> unsubscribe(context.getSource()))).
 			then(Commands.
 				literal("private").
-				requires(source -> isOwnerOfSubscription(source)).
+//				requires(source -> isOwnerOfSubscription(source)).
 				executes(context -> queryPrivate(context.getSource())).
 				then(Commands.
-					argument("private", BoolArgumentType.bool()).
-					executes(context -> setPrivate(context.getSource(), BoolArgumentType.getBool(context, "private"))))).
+					argument("private", BooleanArgument.bool()).
+					executes(context -> setPrivate(context.getSource(), BooleanArgument.getBool(context, "private"))))).
 			then(Commands.
 				literal("members").
-				requires(source -> isOwnerOfSubscription(source)).
+//				requires(source -> isOwnerOfSubscription(source)).
 				then(Commands.
 					literal("list").
 					executes(context -> membersList(context.getSource()))).
@@ -71,9 +76,9 @@ public class MeterGroupCommand {
 				then(Commands.
 					literal("remove").
 					then(Commands.
-						argument("member", StringArgumentType.word()).
-						suggests((context, suggestionsBuilder) -> SharedSuggestionProvider.suggest(listMembers(context.getSource()).keySet(), suggestionsBuilder)).
-						executes(context -> membersRemovePlayer(context.getSource(), StringArgumentType.getString(context, "member"))))).
+						argument("member", StringArgument.word()).
+						suggests(METER_GROUP_MEMBER_SUGGESTIONS).
+						executes(context -> membersRemovePlayer(context.getSource(), StringArgument.getString(context, "member"))))).
 				then(Commands.
 					literal("clear").
 					executes(context -> membersClear(context.getSource())))).

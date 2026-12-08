@@ -53,8 +53,8 @@ public abstract class ServerLevelMixin extends Level implements IServerLevel, Sc
 	private int rsmm$currentDepth;
 	private int rsmm$currentBatch;
 
-	private ServerLevelMixin(WritableLevelData data, ResourceKey<Level> key, RegistryAccess registryAccess, Holder<DimensionType> dimension, boolean isClientSide, boolean isDebug, long seed, int maxChainedNeighborUpdates) {
-		super(data, key, registryAccess, dimension, isClientSide, isDebug, seed, maxChainedNeighborUpdates);
+	private ServerLevelMixin(WritableLevelData levelData, ResourceKey<Level> dimension, RegistryAccess registryAccess, Holder<DimensionType> dimensionTypeRegistration, boolean isClientSide, int maxChainedNeighborUpdates) {
+		super(levelData, dimension, registryAccess, dimensionTypeRegistration, isClientSide, maxChainedNeighborUpdates);
 	}
 
 	@Inject(

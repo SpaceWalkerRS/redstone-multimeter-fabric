@@ -1,7 +1,5 @@
 package redstone.multimeter.mixin.client;
 
-import org.joml.Vector4f;
-
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -42,7 +40,7 @@ public class LevelRendererMixin {
 			target = "Lnet/minecraft/client/renderer/LevelRenderer;addMainPass(Lcom/mojang/blaze3d/framegraph/FrameGraphBuilder;Lnet/minecraft/client/renderer/feature/FeatureRenderDispatcher$PreparedFrame;Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Lnet/minecraft/client/renderer/chunk/ChunkSectionsToRender;Z)V"
 		)
 	)
-	private void renderMeters(GraphicsResourceAllocator allocator, boolean renderOutline, CameraRenderState cameraState, GpuBufferSlice fogParameters, Vector4f fogColor, boolean renderSky, boolean consistentDepthRequired, CallbackInfo ci, @Local FrameGraphBuilder builder) {
+	private void renderMeters(GraphicsResourceAllocator allocator, boolean renderOutline, CameraRenderState cameraState, GpuBufferSlice fogParameters, boolean consistentDepthRequired, CallbackInfo ci, @Local FrameGraphBuilder builder) {
 		FramePass pass = builder.addPass("rsmm:meters");
 
 		targets.main = pass.readsAndWrites(targets.main);

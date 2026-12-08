@@ -31,7 +31,7 @@ public interface Button extends Element {
 
 	static void playClickSound() {
 		SoundManager soundManager = MultimeterClient.MINECRAFT.getSoundManager();
-		SoundInstance sound = SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F);
+		SoundInstance sound = SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F, 1.0F);
 
 		soundManager.play(sound);
 	}

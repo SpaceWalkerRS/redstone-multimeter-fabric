@@ -3,7 +3,7 @@ package redstone.multimeter.client.gui;
 import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.world.item.ItemStack;
 
 import redstone.multimeter.client.MultimeterClient;
@@ -54,8 +54,8 @@ public class GuiRenderer {
 	}
 
 	public void highlight(int x0, int y0, int x1, int y1, int color) {
-		this.graphics.fill(RenderPipelines.GUI_INVERT, x0, y0, x1, y1, 0xFFFFFFFF);
-		this.graphics.fill(RenderPipelines.GUI_TEXT_HIGHLIGHT, x0, y0, x1, y1, color);
+		this.graphics.fill(GuiPipeline.INVERT, x0, y0, x1, y1, 0xFFFFFFFF);
+		this.graphics.fill(GuiPipeline.TEXT_HIGHLIGHT, x0, y0, x1, y1, color);
 	}
 
 	public void borders(int x0, int y0, int x1, int y1, int color) {
@@ -130,7 +130,7 @@ public class GuiRenderer {
 
 	public void blit(Texture t, int x0, int y0, int x1, int y1, int u0, int v0, int u1, int v1, int color) {
 		((GuiGraphicsExtractorAccessor) this.graphics).rsmm$innerBlit(
-			RenderPipelines.GUI_TEXTURED,
+			GuiPipeline.TEXTURED,
 			t.location,
 			x0,
 			x1,

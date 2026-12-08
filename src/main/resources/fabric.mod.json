@@ -35,7 +35,7 @@
 	],
 
 	"depends": {
-		"minecraft": "26.3.x"
+		"minecraft": "26.4.x"
 	},
 
 	"custom": {

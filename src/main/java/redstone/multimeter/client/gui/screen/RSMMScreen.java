@@ -95,8 +95,8 @@ public abstract class RSMMScreen extends AbstractParentElement {
 
 		Window window = minecraft.getWindow();
 		MouseHandler mouse = minecraft.mouseHandler;
-		double mouseX = (double)mouse.xpos() * window.getGuiScaledWidth() / window.getWidth();
-		double mouseY = (double)mouse.ypos() * window.getGuiScaledHeight() / window.getHeight();
+		double mouseX = mouse.getScaledXPos(window);
+		double mouseY = mouse.getScaledYPos(window);
 
 		mouseMove(mouseX, mouseY);
 	}
