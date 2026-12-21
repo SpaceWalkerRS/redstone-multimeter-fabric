@@ -8,6 +8,7 @@
 		"common.BlockStateBaseMixin",
 		"common.BoundTickingBlockEntityMixin",
 		"common.ClientboundCustomPayloadPacketMixin",
+		"common.CommandBoxMixin",
 		"common.CommandsMixin",
 		"common.EndDragonFightMixin",
 		"common.FluidStateMixin",

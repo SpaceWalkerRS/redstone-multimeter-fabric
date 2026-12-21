@@ -41,7 +41,7 @@ public class MeterGroupCommand {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
 		LiteralArgumentBuilder<CommandSourceStack> builder = Commands.
 			literal("metergroup").
-//			requires(source -> isMultimeterClient(source)).
+			requires(new RSMMPermissionCheck<>(source -> isMultimeterClient(source))).
 			then(Commands.
 				literal("list").
 				executes(context -> list(context.getSource()))).
@@ -57,14 +57,14 @@ public class MeterGroupCommand {
 				executes(context -> unsubscribe(context.getSource()))).
 			then(Commands.
 				literal("private").
-//				requires(source -> isOwnerOfSubscription(source)).
+				requires(new RSMMPermissionCheck<>(source -> isOwnerOfSubscription(source))).
 				executes(context -> queryPrivate(context.getSource())).
 				then(Commands.
 					argument("private", BooleanArgument.bool()).
 					executes(context -> setPrivate(context.getSource(), BooleanArgument.getBool(context, "private"))))).
 			then(Commands.
 				literal("members").
-//				requires(source -> isOwnerOfSubscription(source)).
+				requires(new RSMMPermissionCheck<>(source -> isOwnerOfSubscription(source))).
 				then(Commands.
 					literal("list").
 					executes(context -> membersList(context.getSource()))).
